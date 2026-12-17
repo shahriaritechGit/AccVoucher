@@ -1,6 +1,5 @@
 @page "/accounts-voucher-report"
 @model VelocityWeb.Pages.Modules.AccountsFinance.AccVoucher.AccVoucherModel
-@* Bootstrap classes only: no custom CSS, site.css  *@
 
 <div class="row">
     <div class="col-12">
@@ -9,9 +8,9 @@
 
                 @* ── Search bar: voucher number + search button + export menu ── *@
                 <div class="row align-items-end">
-                    <div class="col-sm-5">
+                    <div class="col-md-4 select2-sm">
                         <label for="vouno">Voucher</label>
-                        <select id="vouno" class="form-select form-select-sm">
+                        <select id="vouno" class="form-select form-select-sm" data-toggle = "select2">
                             <option value="">-- Select voucher --</option>   
                         </select>
                     </div>
