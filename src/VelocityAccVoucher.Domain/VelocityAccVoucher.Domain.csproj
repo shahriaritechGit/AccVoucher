@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">                           <!-- Domain depends on NOTHING -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>              <!-- CHANGE to net8.0 / net9.0 if needed (same value in all 4 projects) -->
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

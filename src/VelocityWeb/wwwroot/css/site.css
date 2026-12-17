@@ -1,0 +1,731 @@
+/* Ensure sticky navbar sits above Bootstrap dropdowns (both default to z-index 1000) */
+.navbar-custom {
+    z-index: 1021 !important;
+}
+
+.chevron-icon {
+    transition: transform .25s ease;
+    display: inline-block;
+}
+[data-bs-toggle="collapse"]:not(.collapsed) .chevron-icon {
+    transform: rotate(180deg);
+}
+
+.page-title-box .page-title-right {
+     margin-top: 10px !important;
+}
+.page-title-box .page-title {
+    line-height: 50px !important;
+}
+
+.table-unsaved {
+    /*   unsaved table rows color   */  
+    background: #FFFFF2 !important;
+}
+
+.table-info-lite {
+    /*   success table rows color   */
+    background: #EDFCFF !important;
+}
+
+.table-success-lite {
+    /*   success table rows color   */
+    background: #f0fcf2 !important;
+}
+
+.table-danger-lite {
+    /*   invalid table rows color   */
+    background: #f7eeef !important;
+}
+
+.select2-sm .select2-container .select2-selection--single {
+    height: calc(1em + .9rem + 2px) !important;
+}
+
+    .select2-sm .select2-container .select2-selection--single .select2-selection__rendered {
+        line-height: 29px !important;
+    }
+
+    .select2-sm .select2-container .select2-selection--single .select2-selection__arrow {
+        height: 27px !important;
+    }
+
+.multiselect-container {
+    min-width: 100% !important;
+    box-sizing: border-box;
+}
+
+.itech input.form-control[type=color], input.form-control[type=range] {
+     min-height: 30px; 
+}
+
+.invalid-row {
+    background-color: #f8d7da;
+}
+
+
+.ct-chart .ct-bar {
+    /* Set a visible width/thickness for the bars */
+
+    /* Use square ends for a clean bar look */
+    stroke-linecap: square; 
+}
+
+.xs-small {
+    font-size: .50rem !important;
+}
+/* Full width content in horizontal mode */
+html[data-layout="horizontal"] .content-page .content {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+}
+/* Your existing CSS ... */
+
+/* SELECT2 IN OFFCANVAS — FINAL FIX */
+.offcanvas .select2-container {
+    z-index: 1056 !important;
+    width: 100% !important;
+}
+
+.offcanvas .select2-dropdown {
+    z-index: 1057 !important;
+    border: 1px solid #dee2e6 !important;
+    border-radius: .375rem !important;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+}
+
+.offcanvas .select2-container--default .select2-selection--single {
+    height: 38px !important;
+    padding: .375rem 2.25rem .375rem .75rem !important;
+    font-size: .875rem !important;
+    line-height: 1.5 !important;
+    border: 1px solid #ced4da !important;
+    border-radius: .375rem !important;
+    background: #fff !important;
+}
+
+    .offcanvas .select2-container--default .select2-selection--single .select2-selection__rendered {
+        line-height: 31px !important;
+        padding-left: 0 !important;
+        color: #495057 !important;
+    }
+
+    .offcanvas .select2-container--default .select2-selection--single .select2-selection__arrow {
+        height: 36px !important;
+        right: 8px !important;
+    }
+
+.offcanvas .select2-search__field {
+    height: 38px !important;
+    padding: .375rem .75rem !important;
+    font-size: .875rem !important;
+}
+.thead-small{
+    font-size: .75rem !important;
+    font-weight:bold;
+}
+.tbody-small{
+    font-size: .65rem !important;
+}
+/* ===== Font Family Themes — includes menu ===== */
+html[data-font-family="inter"] body,
+html[data-font-family="inter"] .menu .menu-item .menu-link,
+html[data-font-family="inter"] .menu .menu-item .menu-link .menu-text,
+html[data-font-family="inter"] .menu .menu-title,
+html[data-font-family="inter"] .navbar-custom,
+html[data-font-family="inter"] .page-title,
+html[data-font-family="inter"] .card,
+html[data-font-family="inter"] .form-control,
+html[data-font-family="inter"] .btn,
+html[data-font-family="inter"] table {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+html[data-font-family="cambria"] body,
+html[data-font-family="cambria"] .menu .menu-item .menu-link,
+html[data-font-family="cambria"] .menu .menu-item .menu-link .menu-text,
+html[data-font-family="cambria"] .menu .menu-title,
+html[data-font-family="cambria"] .navbar-custom,
+html[data-font-family="cambria"] .page-title,
+html[data-font-family="cambria"] .card,
+html[data-font-family="cambria"] .form-control,
+html[data-font-family="cambria"] .btn,
+html[data-font-family="cambria"] table {
+    font-family: Cambria, 'Times New Roman', serif !important;
+}
+
+/* ===== Menu item color override ===== */
+html[data-menu-text-color] .menu .menu-item .menu-link,
+html[data-menu-text-color] .menu .menu-item .menu-link .menu-text,
+html[data-menu-text-color] .menu .menu-title {
+    color: var(--ct-menu-item-color-custom, inherit) !important;
+}
+
+    html[data-menu-text-color] .menu .menu-item .menu-link:hover,
+    html[data-menu-text-color] .menu .menu-item .menu-link:focus,
+    html[data-menu-text-color] .menu .menu-item .menu-link.show {
+        /* slightly brighten on hover — we lighten the custom color via opacity */
+        opacity: 0.8;
+    }
+
+/* Color preset active ring (already there, keep it) */
+.color-preset-btn.active {
+    outline: 2px solid #6658dd !important;
+    outline-offset: 2px !important;
+}
+
+.menu-color-preset-btn.active {
+    outline: 2px solid #6658dd !important;
+    outline-offset: 2px !important;
+}
+/* ===== Menu item color override — base, hover, active, expanded ===== */
+
+/* Base item color */
+html[data-menu-text-color] .menu .menu-item .menu-link,
+html[data-menu-text-color] .menu .menu-item .menu-link .menu-text,
+html[data-menu-text-color] .menu .menu-item .menu-link .menu-arrow,
+html[data-menu-text-color] .menu .menu-title {
+    color: var(--ct-menu-item-color-custom, inherit) !important;
+    opacity: 1 !important;
+}
+
+    /* Hover state */
+    html[data-menu-text-color] .menu .menu-item .menu-link:hover,
+    html[data-menu-text-color] .menu .menu-item .menu-link:hover .menu-text,
+    html[data-menu-text-color] .menu .menu-item .menu-link:hover .menu-arrow,
+    html[data-menu-text-color] .menu .menu-item .menu-link:focus,
+    html[data-menu-text-color] .menu .menu-item .menu-link.show {
+        color: var(--ct-menu-item-hover-color-custom, var(--ct-menu-item-hover-color)) !important;
+        opacity: 1 !important;
+    }
+
+    /* Expanded parent link (aria-expanded="true") */
+    html[data-menu-text-color] .menu .menu-item .menu-link[aria-expanded="true"],
+    html[data-menu-text-color] .menu .menu-item .menu-link[aria-expanded="true"] .menu-text,
+    html[data-menu-text-color] .menu .menu-item .menu-link[aria-expanded="true"] .menu-arrow {
+        color: var(--ct-menu-item-hover-color-custom, var(--ct-menu-item-hover-color)) !important;
+        opacity: 1 !important;
+    }
+
+/* Active / selected item */
+html[data-menu-text-color] .menu .menu-item.menuitem-active > .menu-link,
+html[data-menu-text-color] .menu .menu-item.menuitem-active > .menu-link .menu-text,
+html[data-menu-text-color] .menu .menu-item.menuitem-active > .menu-link .menu-arrow {
+    color: var(--ct-menu-item-active-color-custom, var(--ct-menu-item-active-color)) !important;
+    opacity: 1 !important;
+}
+
+/* Sub-menu items — hover and active */
+html[data-menu-text-color] .menu .menu-item .sub-menu .menu-item .menu-link:hover,
+html[data-menu-text-color] .menu .menu-item .sub-menu .menu-item.menuitem-active > .menu-link {
+    color: var(--ct-menu-item-hover-color-custom, var(--ct-menu-item-hover-color)) !important;
+    opacity: 1 !important;
+}
+
+/* ===== Font size controls ===== */
+/* Body font size */
+html[data-body-font-size] body,
+html[data-body-font-size] p,
+html[data-body-font-size] td,
+html[data-body-font-size] th,
+html[data-body-font-size] label,
+html[data-body-font-size] .form-label,
+html[data-body-font-size] .form-check-label,
+html[data-body-font-size] .form-control,
+html[data-body-font-size] .form-select,
+html[data-body-font-size] .btn:not(.btn-lg):not(.btn-sm),
+html[data-body-font-size] .card-body,
+html[data-body-font-size] .dropdown-item {
+    font-size: var(--velo-body-font-size) !important;
+}
+
+/* Menu font size */
+html[data-menu-font-size] .menu .menu-item .menu-link .menu-text,
+html[data-menu-font-size] .menu .menu-title,
+html[data-menu-font-size] .menu .menu-item .menu-link {
+    font-size: var(--velo-menu-font-size) !important;
+}
+
+/* Topbar font size */
+html[data-topbar-font-size] .navbar-custom .nav-link,
+html[data-topbar-font-size] .navbar-custom .topbar,
+html[data-topbar-font-size] .navbar-custom .dropdown-item,
+html[data-topbar-font-size] .navbar-custom span,
+html[data-topbar-font-size] .navbar-custom a,
+html[data-topbar-font-size] .page-title {
+    font-size: var(--velo-topbar-font-size) !important;
+}
+
+.bg-orange {
+    --ct-bg-opacity: 1;
+    background-color: #ff7707;
+}
+/* =============================================================
+   SINGLE-LOGO STRATEGY
+   - One PNG (transparent background, wide format ~400×100px)
+   - Shown only in the sidebar logo-box
+   - Hidden in topbar always
+   - Hidden when sidebar collapses (condensed / burger-icon mode)
+   - No logo-dark / logo-light / logo-sm needed
+   ============================================================= */
+
+/* ── 1. Logo image inside sidebar ─────────────────────────── */
+.app-menu .logo-box .company-logo-img {
+    height: 46px; /* comfortable visible height       */
+    width: auto;
+    max-width: 200px;
+    object-fit: contain;
+    display: block;
+    /* smooth fade if it ever hides/shows                      */
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* Fallback text when no logo uploaded */
+.app-menu .logo-box .company-name-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ct-menu-item-color);
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+}
+
+/* ── 2. Logo-box sizing & alignment ──────────────────────── */
+.logo-box {
+    height: var(--ct-topbar-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+    .logo-box .logo-link {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        height: 100%;
+    }
+
+/* ── 3. Topbar logo-box: always hidden ──────────────────── */
+/*
+   The theme shows .navbar-custom .logo-box on mobile.
+   We suppress it entirely — our logo only lives in the sidebar.
+*/
+.navbar-custom .logo-box {
+    display: none !important;
+}
+
+/* ── 4. Condensed / icon / burger-collapsed mode ─────────── */
+/*
+   When data-sidenav-size="condensed" the sidebar shrinks to
+   ~80px. The theme normally shows logo-sm here.
+   We just hide the entire logo-box so nothing appears.
+*/
+html[data-sidenav-size="condensed"] .app-menu .logo-box,
+html[data-sidenav-size="condensed"] .app-menu .logo-box * {
+    display: none !important;
+}
+
+/*
+   "full" and "fullscreen" sidebar sizes use a hidden sidebar
+   that slides in. The topbar logo-box is normally revealed in
+   these modes by the theme. We keep it hidden.
+*/
+html[data-sidenav-size="full"] .navbar-custom .logo-box,
+html[data-sidenav-size="fullscreen"] .navbar-custom .logo-box {
+    display: none !important;
+}
+
+/* ── 5. Compact sidebar (medium width) ───────────────────── */
+/*
+   data-sidenav-size="compact" shows ~175px sidebar with icons
+   + text stacked. Logo stays visible but slightly smaller.
+*/
+html[data-sidenav-size="compact"] .app-menu .logo-box .company-logo-img {
+    height: 36px;
+    max-width: 150px;
+}
+
+/* ── 6. Horizontal layout ────────────────────────────────── */
+/*
+   In horizontal mode the app-menu becomes a top nav bar.
+   The logo-box is inside it. Keep the logo visible there.
+*/
+html[data-layout="horizontal"] .app-menu .logo-box {
+    display: flex !important;
+}
+
+    html[data-layout="horizontal"] .app-menu .logo-box .company-logo-img {
+        height: 38px;
+        max-width: 160px;
+    }
+
+/* Topbar logo-box in horizontal: still hidden (sidebar shows it) */
+html[data-layout="horizontal"] .navbar-custom .logo-box {
+    display: none !important;
+}
+
+/* ── 7. Override theme's show/hide rules for logo-light/dark ─
+   The theme CSS uses selectors like:
+     html[data-topbar-color=dark] .navbar-custom .logo-box .logo-light { display:block }
+   We do not have those elements, so nothing to override.
+   But just in case any stray .logo-light / .logo-dark elements
+   exist, hide them all.                                      */
+.logo-light,
+.logo-dark {
+    display: none !important;
+}
+
+/* ── 8. Smooth sidebar collapse animation ────────────────── */
+.app-menu .logo-box {
+    transition: padding 0.1s ease-in-out, opacity 0.1s ease-in-out;
+}
+
+/* ── 9. Mobile — sidebar hidden; topbar still shows nothing  */
+@media (max-width: 767.98px) {
+    .navbar-custom .logo-box {
+        display: none !important;
+    }
+}
+/* =============================================================
+   COMPANY CARD — Modern & Interactive
+   Append to site.css (or load as separate stylesheet)
+   Matches the markup in Company.cshtml
+   ============================================================= */
+
+.company-card {
+    border: none;
+    border-radius: 16px;
+    /* IMPORTANT: do NOT use overflow:hidden here — the logo wrapper
+       below intentionally straddles the banner/body boundary via a
+       negative bottom offset, and overflow:hidden would clip it. */
+    position: relative; /* establishes the positioning context for
+                            .card-logo-wrapper (position:absolute).
+                            Without this, the wrapper had no positioned
+                            ancestor and escaped the card entirely,
+                            landing as a detached floating box on the
+                            page (visible in screenshots as a stray
+                            white square near the card grid). */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    background: var(--ct-secondary-bg);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+    .company-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0,0,0,0.13);
+    }
+
+    .company-card .card-header-banner {
+        height: 80px;
+        background: linear-gradient(135deg, #6658dd 0%, #4a81d4 100%);
+        position: relative;
+        flex-shrink: 0;
+        border-radius: 16px 16px 0 0; /* card no longer clips via overflow:hidden,
+                                      so the banner rounds its own top corners */
+    }
+
+    /* Floating logo box — fixed square container so any logo
+   (wide, square, tall) sits cleanly without distortion.
+
+   NOTE: this wrapper is a SIBLING of .card-header-banner, not nested
+   inside it, and .card-header-banner is only 80px tall. Anchoring with
+   `bottom: -36px` measures from the *card's* bottom edge (since the
+   card itself is the nearest positioned ancestor), which lands the
+   wrapper on top of the footer stats — not the banner — once the card
+   is correctly contained. Anchoring with `top`, calculated from the
+   fixed 80px banner height, keeps it straddling the banner/body seam
+   regardless of how tall the card grows below it. */
+    .company-card .card-logo-wrapper {
+        position: absolute;
+        top: 44px; /* 80px banner height − 36px (half the 72px wrapper height) */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 72px;
+        height: 72px;
+        border-radius: 12px;
+        background: var(--ct-secondary-bg);
+        border: 3px solid var(--ct-secondary-bg);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        z-index: 1; /* sit above both the banner and the body content below it */
+    }
+
+        .company-card .card-logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 6px;
+        }
+
+    /* Fallback initials shown when no logo is uploaded */
+    .company-card .card-logo-fallback {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #fff;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #6658dd 0%, #4a81d4 100%);
+    }
+
+    .company-card .card-logo-wrapper.no-logo {
+        display: flex;
+    }
+
+    .company-card .card-body-content {
+        padding: 48px 20px 16px;
+        text-align: center;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .company-card .company-name {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ct-heading-color);
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .company-card .company-meta {
+        font-size: 0.78rem;
+        color: var(--ct-secondary-color);
+        margin-bottom: 10px;
+    }
+
+    .company-card .company-overview {
+        font-size: 0.80rem;
+        color: var(--ct-secondary-color);
+        line-height: 1.5;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        flex: 1;
+        margin-bottom: 12px;
+    }
+
+    .company-card .card-footer-stats {
+        border-top: 1px solid var(--ct-border-color);
+        padding: 10px 20px;
+        background: var(--ct-light);
+        display: flex;
+        justify-content: space-around;
+        border-radius: 0 0 16px 16px; /* card no longer clips via overflow:hidden,
+                                      so the footer rounds its own bottom corners */
+    }
+
+    .company-card .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .company-card .stat-label {
+        font-size: 0.70rem;
+        color: var(--ct-secondary-color);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    .company-card .stat-value {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ct-primary);
+    }
+
+    .company-card .btn-view {
+        font-size: 0.78rem;
+        padding: 5px 16px;
+        border-radius: 20px;
+    }
+
+    .company-card .status-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 0.65rem;
+        padding: 2px 8px;
+        border-radius: 10px;
+    }
+/* ── Notification bell shake ─────────────────────────────────────── */
+/*
+ * bell-ring:  visible shake burst (0.9 s active, the rest is idle time).
+ * The single infinite animation has a 10 s period: 0.9 s shake + 9.1 s still.
+ * On arrival: 3 quick rings (0.3 s delay), then the 10 s loop takes over.
+ */
+@keyframes bell-ring {
+    0%,  100% { transform: rotate(0deg); }
+    10%        { transform: rotate(16deg); }
+    20%        { transform: rotate(-13deg); }
+    30%        { transform: rotate(11deg); }
+    40%        { transform: rotate(-9deg); }
+    50%        { transform: rotate(7deg); }
+    60%        { transform: rotate(-5deg); }
+    70%        { transform: rotate(3deg); }
+    80%        { transform: rotate(-2deg); }
+    90%        { transform: rotate(1deg); }
+}
+
+@keyframes bell-ring-periodic {
+    /* 0.9 s shake burst packed into the first 18% of a 5 s cycle */
+    0%    { transform: rotate(0deg); }
+    2%    { transform: rotate(16deg); }
+    4%    { transform: rotate(-13deg); }
+    6%    { transform: rotate(11deg); }
+    8%    { transform: rotate(-9deg); }
+    10%   { transform: rotate(7deg); }
+    12%   { transform: rotate(-5deg); }
+    14%   { transform: rotate(3deg); }
+    16%   { transform: rotate(-2deg); }
+    18%   { transform: rotate(1deg); }
+    20%,100% { transform: rotate(0deg); }
+}
+
+.bell-has-unread .fe-bell {
+    display: inline-block;
+    transform-origin: top center;
+    /* 3 quick rings on arrival (0.3 s delay), then one ring every 5 s */
+    animation: bell-ring 0.9s ease-in-out 3,
+               bell-ring-periodic 5s linear infinite;
+    animation-delay: 0.3s, 3.0s;
+}
+
+/* ── Notification Bell Cards ─────────────────────────────────────── */
+.notif-card {
+    display: flex;
+    align-items: flex-start;
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(0,0,0,.07);
+    gap: 0;
+    position: relative;
+}
+.notif-card:last-child { border-bottom: none; }
+.notif-card--unread { background: rgba(13,110,253,.04); }
+
+.notif-card__link {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    flex: 1;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+}
+.notif-card__link:hover { text-decoration: none; color: inherit; }
+
+.notif-card__icon {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #fff;
+    margin-top: 1px;
+}
+
+.notif-card__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    gap: 2px;
+}
+
+.notif-card__title {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+.notif-card__msg {
+    font-size: 11px;
+    color: #6c757d;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.notif-card__meta {
+    font-size: 10px;
+    color: #adb5bd;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 1px;
+}
+
+.notif-card__src {
+    background: rgba(0,0,0,.07);
+    border-radius: 3px;
+    padding: 1px 5px;
+    font-size: 10px;
+}
+
+.notif-card__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-shrink: 0;
+    margin-left: 5px;
+    opacity: 0;
+    transition: opacity .15s;
+}
+.notif-card:hover .notif-card__actions { opacity: 1; }
+
+.notif-btn {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    padding: 2px 4px;
+    cursor: pointer;
+    font-size: 11px;
+    line-height: 1;
+    color: #6c757d;
+    transition: all .12s;
+}
+.notif-btn:hover { border-color: currentColor; }
+.notif-btn--read:hover  { color: #0d6efd; }
+.notif-btn--dismiss:hover { color: #dc3545; }
+
+/* Notification group header */
+.notif-group + .notif-group { border-top: 1px solid #e9ecef; }
+.notif-group__header {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 12px 3px;
+    background: #f8f9fa;
+    position: sticky; top: 0; z-index: 1;
+}
+.notif-group__title {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .5px; color: #6c757d; flex: 1;
+}
+.notif-group__badge {
+    font-size: 10px; font-weight: 600; color: #fff;
+    background: #0d6efd; border-radius: 10px;
+    padding: 1px 6px; line-height: 1.4;
+}

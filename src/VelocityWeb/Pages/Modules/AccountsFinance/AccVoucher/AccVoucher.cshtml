@@ -1,0 +1,92 @@
+@page "/accounts-voucher-report"
+@model VelocityWeb.Pages.Modules.AccountsFinance.AccVoucher.AccVoucherModel
+@* Bootstrap classes only: no custom CSS, site.css  *@
+
+<div class="row">
+    <div class="col-12">
+        <div class="card p-0">
+            <div class="card-body p-2">
+
+                @* ── Search bar: voucher number + search button + export menu ── *@
+                <div class="row align-items-end">
+                    <div class="col-sm-3">
+                        <label for="vouno">Voucher No</label>
+                        <input type="text" id="vouno" class="form-control form-control-sm"
+                               placeholder="e.g. BC202612000001" autocomplete="off" />
+                    </div>
+
+                    <div class="col-sm-2 mb-1">
+                        <button type="button" id="searchbtn" class="btn btn-sm btn-primary">
+                            <i class="mdi mdi-magnify me-1"></i>Search
+                        </button>
+                    </div>
+
+                    @* Export menu: a normal form post to the DownloadAccVoucher handler (same pattern as AccLedger) *@
+                    <div class="col-sm-2 mb-1 d-flex ms-auto justify-content-end align-items-end">
+                        <div class="dropdown dropdown-menu-end">
+                            <a href="#" class="dropdown-toggle arrow-none card-drop" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="mdi mdi-dots-vertical"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end">
+                                <form id="AccVoucherActionForm" method="post" target="_blank">
+                                    @Html.AntiForgeryToken()
+                                    @await Html.PartialAsync("_ExportActionButtons")
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @* ── Voucher header summary (filled by JS) ── *@
+                <div class="row mt-2 small d-none" id="voucherHeader">
+                    <div class="col-sm-6">
+                        <div><strong>Voucher Type:</strong> <span id="hType"></span></div>
+                        <div><strong>Received From:</strong> <span id="hParty"></span></div>
+                        <div><strong>Cheque No:</strong> <span id="hCheque"></span></div>
+                        <div><strong>Cheque Date:</strong> <span id="hChequeDate"></span></div>
+                        <div><strong>Received Bank:</strong> <span id="hRecBank"></span></div>
+                        <div><strong>Deposit Bank/Cash:</strong> <span id="hDepBank"></span></div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div><strong>Voucher No:</strong> <span id="hVouNo"></span></div>
+                        <div><strong>Voucher Date:</strong> <span id="hVouDate"></span></div>
+                        <div><strong>Project:</strong> <span id="hProject"></span></div>
+                        <div><strong>Ref. No.:</strong> <span id="hRef"></span></div>
+                        <div><strong>Narration:</strong> <span id="hNarr"></span></div>
+                    </div>
+                </div>
+
+                @* ── Voucher lines ── *@
+                <div class="table-responsive mt-2">
+                    <table class="table table-centered table-striped table-sm" id="AccVoucher-table">
+                        <thead class="small">
+                            <tr>
+                                <th>#</th>
+                                <th class="text-nowrap">Code</th>
+                                <th>Description</th>
+                                <th>Unit</th>
+                                <th class="text-end">Qty</th>
+                                <th class="text-end">Rate</th>
+                                <th class="text-nowrap text-end">Dr Amount</th>
+                                <th class="text-nowrap text-end">Cr Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody class="small"></tbody>
+                        <tfoot class="small fw-bold">
+                            <tr>
+                                <td colspan="6" class="text-end">Total:</td>
+                                <td class="text-end" id="totDr"></td>
+                                <td class="text-end" id="totCr"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/utils.js" asp-append-version="true"></script>
+    <script src="~/modules/AccountsFinance/AccVoucher/AccVoucher.js" asp-append-version="true"></script>
+}

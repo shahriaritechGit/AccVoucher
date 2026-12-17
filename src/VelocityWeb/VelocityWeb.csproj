@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">                       <!-- Razor Pages web app (the UI) -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>              <!-- Same value as every other project in the solution -->
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VelocityLib\VelocityLib.csproj" />   <!-- DtoAccVoucher, DtoCompanyInfo, ApiResponse -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ReportViewerCore.NETCore" Version="15.*" />   <!-- Renders .rdlc files to PDF / Excel / Word -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Reports\**\*.rdlc">                       <!-- Copy report definitions next to the app on build / publish -->
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
