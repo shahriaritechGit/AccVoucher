@@ -11,4 +11,8 @@ public class AccountsController(AccVoucherService accVoucherService) : Controlle
     [HttpGet("get-accvoucher-info")]
     public async Task<IActionResult> GetAccVoucherInfo([FromQuery] string? comcod, [FromQuery] string? vouno, CancellationToken cancellationToken)
         => Ok(await accVoucherService.GetAccVoucherInfoAsync(comcod, vouno, cancellationToken));   // Success / Message / Data envelope
+
+    [HttpGet("get-accvoucher-list")]
+    public async Task<IActionResult> GetAccVoucherList([FromQuery] string? comcod, CancellationToken cancellationToken)
+        => Ok(await accVoucherService.GetAccVoucherListAsync(comcod, cancellationToken));
 }

@@ -10,7 +10,9 @@ namespace VelocityWeb.Pages.Modules.AccountsFinance.AccVoucher
 {
     public class AccVoucherModel : PageModel
     {
-        private const string VoucherEndpoint = "Accounts/get-accvoucher-info";   // Relative to AccVoucherApi:BaseUrl
+        private const string VoucherEndpoint = "Accounts/get-accvoucher-info";   
+
+        private const string VoucherListEndpoint = "Accounts/get-accvoucher-list";
 
         private readonly ApiClientService _apiClientService;    // Calls the standalone AccVoucher API
         private readonly ILogger<AccVoucherModel> _logger;      // Logging
@@ -59,6 +61,24 @@ namespace VelocityWeb.Pages.Modules.AccountsFinance.AccVoucher
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Voucher load failed for {Vouno}", vouno);
+                return new JsonResult(new { success = false, message = ex.Message });
+            }
+        }
+
+
+        // GET /accounts-voucher-report?handler=VoucherList   (fills the dropdown, called by AccVoucher.js on page load)
+        public async Task<IActionResult> OnGetVoucherListAsync()
+        {
+            try
+            {
+                var comcod = _userAuthService.GetComcod();      
+                var apiResponse = await _apiClientService.GetAsync<List<DtoAccVoucherList>>(VoucherListEndpoint, new { comcod });
+
+                return new JsonResult(new { success = apiResponse.Success, data = apiResponse.Data ?? new List<DtoAccVoucherList>(), message = apiResponse.Message });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Voucher list load failed");
                 return new JsonResult(new { success = false, message = ex.Message });
             }
         }

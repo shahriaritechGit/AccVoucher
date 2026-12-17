@@ -20,7 +20,8 @@ $(document).ready(function () {
     function loadVoucher() {
         const vouno = ($("#vouno").val() || "").trim();     // Read the voucher number
 
-        if (!vouno) {                                       // Validate
+        if (!vouno) {                                       
+           //clearView();
             showFallbackAlert('warning', 'Please enter a voucher number.', 'Warning');
             return;
         }
@@ -54,6 +55,34 @@ $(document).ready(function () {
         });
     }
 
+
+    // ── Dropdown: fill it once when the page opens ──
+    function loadVoucherList() {
+        callPageHandler({
+            pageUrl: PAGE_URL,
+            handler: "VoucherList",                         // Maps to OnGetVoucherListAsync in the page model
+            callType: "GET",
+            showLoader: true,
+            successCallback: function (response) {
+                const ok = response && (response.success === true || response.Success === true);
+                if (!ok) {
+                    showFallbackAlert('error', response?.message || response?.Message || 'Failed to load vouchers.', 'Error');
+                    return;
+                }
+
+                let html = '<option value="">-- Select voucher --</option>';
+                (response.data || []).forEach(function (v) {
+                    // Text: BC202612000001 | 01-Dec-2026 | Bank Deposit | 01F APRT. E-1
+                    const text = [v.voucher_number, Utils.formatDateToDDMMMYYYY(v.voucher_date), v.voucher_type_desc, v.received_from]
+                        .filter(Boolean).join(" | ");
+                    html += `<option value="${esc(v.voucher_number)}">${esc(text)}</option>`;
+                });
+                $("#vouno").html(html);                     // Replace the options
+            }
+        });
+    }
+
+    loadVoucherList(); 
     // Show the header block using values of the first line
     function renderHeader(h) {
         $("#hType").text(h.voucher_type_desc || "");
@@ -118,6 +147,8 @@ $(document).ready(function () {
         e.preventDefault();
         loadVoucher();
     });
+
+    
 
     $("#vouno").on("keydown", function (e) {                // Enter key = search
         if (e.key === "Enter") { e.preventDefault(); loadVoucher(); }

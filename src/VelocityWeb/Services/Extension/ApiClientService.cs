@@ -17,7 +17,6 @@ public class ApiClientService
         _logger = logger;
     }
 
-    // { comcod = "1001", vouno = "BC1" }  ->  "?comcod=1001&vouno=BC1"  (null / empty values are skipped)
     private static string BuildQuery(object? queryParams)
     {
         if (queryParams is null) return string.Empty;

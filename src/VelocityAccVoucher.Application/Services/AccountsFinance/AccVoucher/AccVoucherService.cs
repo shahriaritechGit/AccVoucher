@@ -4,14 +4,13 @@ using VelocityLib.DTOs.Common;                                                //
 
 namespace VelocityAccVoucher.Application.Services.AccountsFinance.AccVoucher;
 
-// The one use case of this API: "give me the lines of this voucher". No HTTP, no SQL in here.
 public sealed class AccVoucherService
 {
-    private readonly IAccVoucherRepository _accVoucherRepository;   // Implemented in Infrastructure
+    private readonly IAccVoucherRepository _accVoucherRepository;   
 
     public AccVoucherService(IAccVoucherRepository accVoucherRepository)
     {
-        _accVoucherRepository = accVoucherRepository;           // Injected by the DI container
+        _accVoucherRepository = accVoucherRepository;           
     }
 
     public async Task<ApiResponse<List<DtoAccVoucher>>> GetAccVoucherInfoAsync(string? comcod, string? vouno, CancellationToken cancellationToken = default)
@@ -56,5 +55,16 @@ public sealed class AccVoucherService
         }).ToList();
 
         return ApiResponse<List<DtoAccVoucher>>.SuccessResponse(data);
+    }
+
+    // Vouchers for the dropdown
+    public async Task<ApiResponse<List<DtoAccVoucherList>>> GetAccVoucherListAsync(string? comcod, CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(comcod))                  
+            return ApiResponse<List<DtoAccVoucherList>>.FailureResponse("Company code is required.");
+
+        var list = await _accVoucherRepository.GetAccVoucherListAsync(comcod.Trim(), cancellationToken);   
+
+        return ApiResponse<List<DtoAccVoucherList>>.SuccessResponse(list);   
     }
 }

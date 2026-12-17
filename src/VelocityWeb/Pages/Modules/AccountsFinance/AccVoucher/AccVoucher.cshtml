@@ -9,10 +9,11 @@
 
                 @* ── Search bar: voucher number + search button + export menu ── *@
                 <div class="row align-items-end">
-                    <div class="col-sm-3">
-                        <label for="vouno">Voucher No</label>
-                        <input type="text" id="vouno" class="form-control form-control-sm"
-                               placeholder="e.g. BC202612000001" autocomplete="off" />
+                    <div class="col-sm-5">
+                        <label for="vouno">Voucher</label>
+                        <select id="vouno" class="form-select form-select-sm">
+                            <option value="">-- Select voucher --</option>   
+                        </select>
                     </div>
 
                     <div class="col-sm-2 mb-1">
