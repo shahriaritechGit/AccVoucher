@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Mvc;                                                 // ControllerBase, [HttpGet]
+using Microsoft.AspNetCore.Mvc;                                                 
 using VelocityAccVoucher.Application.Services.AccountsFinance.AccVoucher;       // AccVoucherService
 
 namespace VelocityAccVoucher.Api.Controllers;
@@ -12,7 +12,5 @@ public class AccountsController(AccVoucherService accVoucherService) : Controlle
     public async Task<IActionResult> GetAccVoucherInfo([FromQuery] string? comcod, [FromQuery] string? vouno, CancellationToken cancellationToken)
         => Ok(await accVoucherService.GetAccVoucherInfoAsync(comcod, vouno, cancellationToken));   // Success / Message / Data envelope
 
-    [HttpGet("get-accvoucher-list")]
-    public async Task<IActionResult> GetAccVoucherList([FromQuery] string? comcod, CancellationToken cancellationToken)
-        => Ok(await accVoucherService.GetAccVoucherListAsync(comcod, cancellationToken));
+    
 }

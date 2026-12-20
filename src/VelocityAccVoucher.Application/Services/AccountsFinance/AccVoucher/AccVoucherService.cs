@@ -1,6 +1,6 @@
-using VelocityAccVoucher.Application.Interfaces.AccountsFinance.AccVoucher;   // IAccVoucherRepository
-using VelocityLib.DTOs.AccountsFinance.AccVoucher;                            // DtoAccVoucher
-using VelocityLib.DTOs.Common;                                                // ApiResponse<T>
+using VelocityAccVoucher.Application.Interfaces.AccountsFinance.AccVoucher;   
+using VelocityLib.DTOs.AccountsFinance.AccVoucher;                           
+using VelocityLib.DTOs.Common;                                                
 
 namespace VelocityAccVoucher.Application.Services.AccountsFinance.AccVoucher;
 
@@ -15,18 +15,17 @@ public sealed class AccVoucherService
 
     public async Task<ApiResponse<List<DtoAccVoucher>>> GetAccVoucherInfoAsync(string? comcod, string? vouno, CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(comcod))                  // Validation messages travel to the UI inside the response
+        if (string.IsNullOrWhiteSpace(comcod))                  
             return ApiResponse<List<DtoAccVoucher>>.FailureResponse("Company code is required.");
-        if (string.IsNullOrWhiteSpace(vouno))
-            return ApiResponse<List<DtoAccVoucher>>.FailureResponse("Voucher number is required.");
 
-        var lines = await _accVoucherRepository.GetAccVoucherAsync(comcod.Trim(), vouno.Trim(), cancellationToken);
+        var voucherNo = vouno?.Trim();
 
-        if (lines.Count == 0)                                   // Nothing came back from the database
+        var lines = await _accVoucherRepository.GetAccVoucherAsync(comcod.Trim(), voucherNo, cancellationToken);
+
+        if (lines.Count == 0 && !string.IsNullOrEmpty(voucherNo))   
             return ApiResponse<List<DtoAccVoucher>>.FailureResponse("Voucher not found for the given number.");
 
-        // Entity -> DTO (snake_case names are the contract with the Web page and the RDLC report)
-        var data = lines.OrderBy(l => l.LineNo).Select(l => new DtoAccVoucher
+        var data = lines.Select(l => new DtoAccVoucher
         {
             comcod = l.Comcod,
             vouid = l.VouId,
@@ -57,14 +56,5 @@ public sealed class AccVoucherService
         return ApiResponse<List<DtoAccVoucher>>.SuccessResponse(data);
     }
 
-    // Vouchers for the dropdown
-    public async Task<ApiResponse<List<DtoAccVoucherList>>> GetAccVoucherListAsync(string? comcod, CancellationToken cancellationToken = default)
-    {
-        if (string.IsNullOrWhiteSpace(comcod))                  
-            return ApiResponse<List<DtoAccVoucherList>>.FailureResponse("Company code is required.");
-
-        var list = await _accVoucherRepository.GetAccVoucherListAsync(comcod.Trim(), cancellationToken);   
-
-        return ApiResponse<List<DtoAccVoucherList>>.SuccessResponse(list);   
-    }
+    
 }

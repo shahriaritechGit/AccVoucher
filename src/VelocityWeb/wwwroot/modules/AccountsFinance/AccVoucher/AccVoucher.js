@@ -1,88 +1,69 @@
 $(document).ready(function () {
 
-    const PAGE_URL = "/accounts-voucher-report";   // Razor page route; callPageHandler appends ?handler=...
-    let currentVouno = "";                          // Voucher that is currently shown (used by the export form)
-    let selectedExportFormat = "PDF";               // Last clicked export button value
-
-    // Escape text before putting it into HTML (prevents broken markup / XSS from data)
+    const PAGE_URL = "/accounts-voucher-report";    
+    let currentVouno = "";                          
+    let selectedExportFormat = "PDF";               
+    let allRows = [];
     function esc(v) {
         return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    // Read ?vouno=... from the URL so other pages can link straight to a voucher
-    const queryVouno = new URLSearchParams(location.search).get("vouno");
-    if (queryVouno) {
-        $("#vouno").val(queryVouno);                // Put it in the textbox
-        loadVoucher();                              // And search immediately
-    }
-
-    // ── Search ──
-    function loadVoucher() {
-        const vouno = ($("#vouno").val() || "").trim();     // Read the voucher number
-
-        if (!vouno) {                                       
-           //clearView();
-            showFallbackAlert('warning', 'Please enter a voucher number.', 'Warning');
-            return;
-        }
-
+    // ── Page load: fill the dropdown (this call does NOT show any details) ──
+    function loadVoucherOptions() {
         callPageHandler({                                   // The ONLY server call mechanism allowed
-            pageUrl: PAGE_URL,                              // Page that owns the handler
-            handler: "Voucher",                             // Maps to OnGetVoucherAsync in the page model
-            callType: "GET",                                // GET: data is sent in the query string
-            data: { vouno: vouno },                         // Becomes ?vouno=...
-            showLoader: true,                               // Show the shared loader overlay
-            successCallback: function (response) {
-                // callPageHandler also routes HTTP errors here as { Success:false, Message }, so check both casings
-                const ok = response && (response.success === true || response.Success === true);
-                if (!ok) {
-                    showFallbackAlert('warning', response?.message || response?.Message || 'Voucher not found.', 'No Data');
-                    clearView();
-                    return;
-                }
-
-                const rows = response.data || [];           // Voucher lines
-                if (rows.length === 0) {
-                    showFallbackAlert('info', 'No voucher found for this number.', 'No Data');
-                    clearView();
-                    return;
-                }
-
-                currentVouno = vouno;                       // Remember it for export
-                renderHeader(rows[0]);                      // Header fields come from the first row
-                renderLines(rows);                          // Table body + totals
-            }
-        });
-    }
-
-
-    // ── Dropdown: fill it once when the page opens ──
-    function loadVoucherList() {
-        callPageHandler({
             pageUrl: PAGE_URL,
-            handler: "VoucherList",                         // Maps to OnGetVoucherListAsync in the page model
+            handler: "Voucher",                             // OnGetVoucherAsync; no vouno sent = all vouchers
             callType: "GET",
             showLoader: true,
             successCallback: function (response) {
+                // callPageHandler also routes HTTP errors here as { Success:false, Message }, so check both casings
                 const ok = response && (response.success === true || response.Success === true);
                 if (!ok) {
                     showFallbackAlert('error', response?.message || response?.Message || 'Failed to load vouchers.', 'Error');
                     return;
                 }
 
-                let html = '<option value="">-- Select voucher --</option>';
-                (response.data || []).forEach(function (v) {
-                    // Text: BC202612000001 | 01-Dec-2026 | Bank Deposit | 01F APRT. E-1
-                    const text = [v.voucher_number, Utils.formatDateToDDMMMYYYY(v.voucher_date), v.voucher_type_desc, v.received_from]
+                // First option = placeholder with an EMPTY value. Searching with it sends no vouno, so every voucher is returned.
+                let html = '<option value="">-- All vouchers --</option>';
+                const seen = new Set();                     
+                allRows = response.data || [];
+                allRows.forEach(function (r) {
+                    if (seen.has(r.voucher_number)) return;
+                    seen.add(r.voucher_number);
+
+                    // Text: BC202612000001 | 01-Dec-2026 | Bank Deposit | 01F APRT. E-1  (the Select2 search box filters this text)
+                    const text = [r.voucher_number, Utils.formatDateToDDMMMYYYY(r.voucher_date), r.voucher_type_desc, r.received_from]
                         .filter(Boolean).join(" | ");
-                    html += `<option value="${esc(v.voucher_number)}">${esc(text)}</option>`;
+                    html += `<option value="${esc(r.voucher_number)}">${esc(text)}</option>`;
                 });
-                $("#vouno").html(html);                     // Replace the options
+                $("#vouno").html(html);                     // Select2 picks the new options up automatically
             }
         });
     }
 
-    loadVoucherList(); 
+    loadVoucherOptions();                                   // Run it now
+
+    // ── Search button: load the details of the selected voucher (or of all vouchers for the placeholder) ──
+    function searchVoucher() {
+        const vouno = ($("#vouno").val() || "").trim();     // "" when the placeholder is selected
+        const rows = vouno ? allRows.filter(r => r.voucher_number === vouno) : allRows;   // No server call, just filter
+
+        if (rows.length === 0) {
+            showFallbackAlert('info', 'No voucher found.', 'No Data');
+            clearView();
+            return;
+        }
+
+        if (vouno) {                                        // ONE voucher: show its header block
+            currentVouno = vouno;                           // Remember it for export
+            renderHeader(rows[0]);                          // Header fields come from the first row
+        } else {                                            // ALL vouchers: no single header, and export needs one voucher
+            currentVouno = "";
+            $("#voucherHeader").addClass("d-none");
+        }
+        renderLines(rows);                                  // Table body + totals
+    }
+
     // Show the header block using values of the first line
     function renderHeader(h) {
         $("#hType").text(h.voucher_type_desc || "");
@@ -101,10 +82,22 @@ $(document).ready(function () {
 
     // Build the lines table and the totals row
     function renderLines(rows) {
+        const multi = new Set(rows.map(r => r.voucher_number)).size > 1;   // More than one voucher in the result?
         let html = "";                                      // Accumulates <tr> markup
         let totDr = 0, totCr = 0;                           // Running totals
+        let lastNo = null;                                  // Voucher of the previous row
+        let n = 0;                                          // Line number inside the current voucher
 
-        rows.forEach(function (r, i) {
+        rows.forEach(function (r) {
+            if (multi && r.voucher_number !== lastNo) {     // New voucher starts: add a title row (Bootstrap classes only)
+                lastNo = r.voucher_number;
+                n = 0;                                      // Restart numbering
+                const title = [r.voucher_number, Utils.formatDateToDDMMMYYYY(r.voucher_date), r.voucher_type_desc, r.received_from]
+                    .filter(Boolean).join(" | ");
+                html += `<tr class="table-light fw-bold"><td colspan="8">${esc(title)}</td></tr>`;
+            }
+            n++;
+
             const dr = parseFloat(r.dramt) || 0;            // Safe numbers
             const cr = parseFloat(r.cramt) || 0;
             totDr += dr;
@@ -112,7 +105,7 @@ $(document).ready(function () {
 
             html += `
             <tr>
-                <td>${i + 1}</td>
+                <td>${n}</td>
                 <td class="text-nowrap">
                     <div class="fw-bold">${esc(r.acccode)}</div>
                     <div class="text-muted">${esc(r.rescode)}</div>
@@ -129,8 +122,8 @@ $(document).ready(function () {
             </tr>`;
         });
 
-        $("#AccVoucher-table tbody").html(html);            // Inject rows
-        $("#totDr").text(Utils.formatNumber(totDr));        // Footer totals
+        $("#AccVoucher-table tbody").html(html);            
+        $("#totDr").text(Utils.formatNumber(totDr));        
         $("#totCr").text(Utils.formatNumber(totCr));
     }
 
@@ -143,15 +136,10 @@ $(document).ready(function () {
     }
 
     // ── Events ──
+    // The ONLY thing that loads details is this button. Typing in the dropdown or choosing an option does nothing.
     $("#searchbtn").on("click", function (e) {
         e.preventDefault();
-        loadVoucher();
-    });
-
-    
-
-    $("#vouno").on("keydown", function (e) {                // Enter key = search
-        if (e.key === "Enter") { e.preventDefault(); loadVoucher(); }
+        searchVoucher();
     });
 
     // ── Export (same pattern as AccLedger) ──
@@ -162,8 +150,8 @@ $(document).ready(function () {
     $("#AccVoucherActionForm").on("submit", function (e) {
         e.preventDefault();                                 // We submit manually after preparing hidden fields
 
-        if (!currentVouno) {                                // Must search first
-            showFallbackAlert('warning', 'Please search a voucher first.', 'Warning');
+        if (!currentVouno) {                                // A report is printed for ONE voucher
+            showFallbackAlert('warning', 'Please choose a voucher and click Search first.', 'Warning');
             return;
         }
 
