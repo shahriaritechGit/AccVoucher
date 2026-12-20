@@ -30,16 +30,5 @@ public sealed class AccVoucherRepository : IAccVoucherRepository
         return rows.ToList();                                   
     }
 
-    public async Task<List<DtoAccVoucherList>> GetAccVoucherListAsync(string comcod, CancellationToken cancellationToken = default)
-    {
-        await using var con = new SqlConnection(_connectionString);   
-
-        var rows = await con.QueryAsync<DtoAccVoucherList>(new CommandDefinition(
-            "dbo.sp_get_accvoucher_list",                       
-            new { comcod },                                     
-            commandType: CommandType.StoredProcedure,
-            cancellationToken: cancellationToken));
-
-        return rows.ToList();
-    }
+    
 }
