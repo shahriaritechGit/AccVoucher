@@ -2,12 +2,26 @@ USE AccVoucherInf;
 GO
 CREATE OR ALTER PROCEDURE dbo.sp_get_accvoucher_info
     @comcod NVARCHAR(20),                     -- Company code
-    @vouno  NVARCHAR(30)                      -- Voucher number, e.g. BC202612000001
+    @vouno  NVARCHAR(30) = NULL                      -- Voucher number, e.g. BC202612000001,Optional to get all detatils
 AS
 BEGIN
     SET NOCOUNT ON;                           -- Don't send "rows affected" messages
 
-    -- Column names = AccVoucherLine property names without underscores (Dapper maps them by name)
+    -- 50001..50003 are OUR validation errors (safe to show to users). Other SQL errors stay generic in the API.
+    IF ISNULL(LTRIM(RTRIM(@comcod)), N'') = N''
+        THROW 50001, 'Company code is required.', 1;
+    --IF ISNULL(LTRIM(RTRIM(@vouno)), N'') = N''
+        --THROW 50001, 'Voucher number is required.', 1;
+
+    IF NOT EXISTS (SELECT 1 FROM dbo.acc_voucher_master WHERE comcod = @comcod )
+        THROW 50002, 'Voucher not found for the given number.', 1;
+
+    IF NOT EXISTS (SELECT 1 FROM dbo.acc_voucher_detail d
+                   JOIN dbo.acc_voucher_master m ON m.comcod = d.comcod AND m.vouid = d.vouid
+                   WHERE m.comcod = @comcod )
+        THROW 50003, 'This voucher has no detail lines.', 1;
+
+    -- Output column names must match DtoAccVoucher exactly (Dapper maps by name)
     SELECT
         m.comcod                          AS comcod,
         m.vouid                           AS vouid,
@@ -40,7 +54,12 @@ BEGIN
     LEFT JOIN dbo.acc_code_book a ON a.comcod = d.comcod AND a.acccode = d.acccode
     LEFT JOIN dbo.res_code_inf r  ON r.comcod = d.comcod AND r.rescode = d.rescode
     WHERE m.comcod = @comcod
-      AND m.voucher_number = @vouno
-    ORDER BY d.line_no;
+      AND (ISNULL(@vouno, N'') = N'' OR m.voucher_number = @vouno)
+    ORDER BY m.voucher_date DESC, m.voucher_number DESC, d.line_no;
 END
 GO
+
+
+EXEC dbo.sp_get_accvoucher_info @comcod = '1001'; 
+
+EXEC dbo.sp_get_accvoucher_info @comcod = '1001', @vouno = 'BC202612000001';   -- Only that voucher (2 lines)

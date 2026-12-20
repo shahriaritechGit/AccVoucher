@@ -1,4 +1,4 @@
--- Extra dummy vouchers for testing the report (decimals, no-cheque, long narration, multi-page).
+﻿-- Extra dummy vouchers for testing the report (decimals, no-cheque, long narration, multi-page, error case).
 -- Safe to run more than once: every block checks IF NOT EXISTS first.
 -- Run AFTER 01..03 (and after 02_seed.sql, because it reuses the base accounts and project).
 USE AccVoucherInf;
@@ -118,4 +118,10 @@ BEGIN
     VALUES (@comcod, @vouid, 60, N'190020010008', NULL, NULL, 0, 0, 59000, 0);   -- Matching debit line
 END
 
+-- ───────── 6) ERROR TEST: header only, no detail lines -> API must answer "This voucher has no detail lines." ─────────
+IF NOT EXISTS (SELECT 1 FROM dbo.acc_voucher_master WHERE comcod = @comcod AND voucher_number = N'BC202612000099')
+    INSERT dbo.acc_voucher_master (comcod, voucher_number, voucher_date, voucher_type_code, received_from, chequeno, cheque_date,
+                                   received_bank, deposit_bank_cash, project_code, ref_no, narration, createdby)
+    VALUES (@comcod, N'BC202612000099', '2026-12-11', N'BC', N'Test Empty Voucher', NULL, NULL,
+            NULL, N'Cash in Hand', N'P001', NULL, N'Header without lines (error test)', N'iTech Velocity');
 GO
