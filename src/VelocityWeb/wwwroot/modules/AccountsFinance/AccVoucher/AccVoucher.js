@@ -10,43 +10,40 @@ $(document).ready(function () {
 
     // ── Page load: fill the dropdown (this call does NOT show any details) ──
     function loadVoucherOptions() {
-        callPageHandler({                                   // The ONLY server call mechanism allowed
+        callPageHandler({                                   
             pageUrl: PAGE_URL,
-            handler: "Voucher",                             // OnGetVoucherAsync; no vouno sent = all vouchers
+            handler: "Voucher",                             
             callType: "GET",
             showLoader: true,
             successCallback: function (response) {
-                // callPageHandler also routes HTTP errors here as { Success:false, Message }, so check both casings
                 const ok = response && (response.success === true || response.Success === true);
                 if (!ok) {
                     showFallbackAlert('error', response?.message || response?.Message || 'Failed to load vouchers.', 'Error');
                     return;
                 }
 
-                // First option = placeholder with an EMPTY value. Searching with it sends no vouno, so every voucher is returned.
-                let html = '<option value="">-- All vouchers --</option>';
+                let html = '<option value="">-- Select vouchers --</option>';
                 const seen = new Set();                     
                 allRows = response.data || [];
                 allRows.forEach(function (r) {
                     if (seen.has(r.voucher_number)) return;
                     seen.add(r.voucher_number);
 
-                    // Text: BC202612000001 | 01-Dec-2026 | Bank Deposit | 01F APRT. E-1  (the Select2 search box filters this text)
                     const text = [r.voucher_number, Utils.formatDateToDDMMMYYYY(r.voucher_date), r.voucher_type_desc, r.received_from]
                         .filter(Boolean).join(" | ");
                     html += `<option value="${esc(r.voucher_number)}">${esc(text)}</option>`;
                 });
-                $("#vouno").html(html);                     // Select2 picks the new options up automatically
+                $("#vouno").html(html);                     
             }
         });
     }
 
-    loadVoucherOptions();                                   // Run it now
+    loadVoucherOptions();                                   
 
-    // ── Search button: load the details of the selected voucher (or of all vouchers for the placeholder) ──
+    // ── Search  ──
     function searchVoucher() {
-        const vouno = ($("#vouno").val() || "").trim();     // "" when the placeholder is selected
-        const rows = vouno ? allRows.filter(r => r.voucher_number === vouno) : allRows;   // No server call, just filter
+        const vouno = ($("#vouno").val() || "").trim();   
+        const rows = vouno ? allRows.filter(r => r.voucher_number === vouno) : allRows;   
 
         if (rows.length === 0) {
             showFallbackAlert('info', 'No voucher found.', 'No Data');
@@ -54,14 +51,14 @@ $(document).ready(function () {
             return;
         }
 
-        if (vouno) {                                        // ONE voucher: show its header block
-            currentVouno = vouno;                           // Remember it for export
-            renderHeader(rows[0]);                          // Header fields come from the first row
-        } else {                                            // ALL vouchers: no single header, and export needs one voucher
+        if (vouno) {                                        
+            currentVouno = vouno;                           
+            renderHeader(rows[0]);                          
+        } else {                                            
             currentVouno = "";
             $("#voucherHeader").addClass("d-none");
         }
-        renderLines(rows);                                  // Table body + totals
+        renderLines(rows);                                  
     }
 
     // Show the header block using values of the first line
@@ -69,7 +66,7 @@ $(document).ready(function () {
         $("#hType").text(h.voucher_type_desc || "");
         $("#hParty").text(h.received_from || "");
         $("#hCheque").text(h.chequeno || "");
-        $("#hChequeDate").text(Utils.formatDateToDDMMMYYYY(h.cheque_date));   // '' for null / 1900 sentinel
+        $("#hChequeDate").text(Utils.formatDateToDDMMMYYYY(h.cheque_date));   
         $("#hRecBank").text(h.received_bank || "");
         $("#hDepBank").text(h.deposit_bank_cash || "");
         $("#hVouNo").text(h.voucher_number || "");
@@ -77,28 +74,28 @@ $(document).ready(function () {
         $("#hProject").text(h.project_name || "");
         $("#hRef").text(h.ref_no || "");
         $("#hNarr").text(h.narration || "");
-        $("#voucherHeader").removeClass("d-none");          // Reveal the block (Bootstrap utility class)
+        $("#voucherHeader").removeClass("d-none");          
     }
 
     // Build the lines table and the totals row
     function renderLines(rows) {
-        const multi = new Set(rows.map(r => r.voucher_number)).size > 1;   // More than one voucher in the result?
-        let html = "";                                      // Accumulates <tr> markup
-        let totDr = 0, totCr = 0;                           // Running totals
-        let lastNo = null;                                  // Voucher of the previous row
-        let n = 0;                                          // Line number inside the current voucher
+        const multi = new Set(rows.map(r => r.voucher_number)).size > 1;   
+        let html = "";                                      
+        let totDr = 0, totCr = 0;                           
+        let lastNo = null;                                  
+        let n = 0;                                          
 
         rows.forEach(function (r) {
-            if (multi && r.voucher_number !== lastNo) {     // New voucher starts: add a title row (Bootstrap classes only)
+            if (multi && r.voucher_number !== lastNo) {     
                 lastNo = r.voucher_number;
-                n = 0;                                      // Restart numbering
+                n = 0;                                      
                 const title = [r.voucher_number, Utils.formatDateToDDMMMYYYY(r.voucher_date), r.voucher_type_desc, r.received_from]
                     .filter(Boolean).join(" | ");
                 html += `<tr class="table-light fw-bold"><td colspan="8">${esc(title)}</td></tr>`;
             }
             n++;
 
-            const dr = parseFloat(r.dramt) || 0;            // Safe numbers
+            const dr = parseFloat(r.dramt) || 0;            
             const cr = parseFloat(r.cramt) || 0;
             totDr += dr;
             totCr += cr;
