@@ -8,7 +8,7 @@ public static class DependencyInjection
     // Called once from Program.cs
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        services.AddScoped<AccVoucherService>();                // One instance per HTTP request
+        services.AddScoped<AccVoucherService>();                
         return services;
     }
 }

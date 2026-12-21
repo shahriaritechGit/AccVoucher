@@ -34,7 +34,6 @@ namespace VelocityLib.DTOs.AccountsFinance.AccVoucher           // Same namespac
         public decimal dramt { get; set; }                            // Debit amount
         public decimal cramt { get; set; }                            // Credit amount
     }
-
     public class DtoAccVoucherList
     {
         public string voucher_number { get; set; } = string.Empty;      // Value of the dropdown option
@@ -42,4 +41,5 @@ namespace VelocityLib.DTOs.AccountsFinance.AccVoucher           // Same namespac
         public string voucher_type_desc { get; set; } = string.Empty;   // e.g. Bank Deposit
         public string received_from { get; set; } = string.Empty;       // Party name
     }
+
 }

@@ -126,8 +126,13 @@ namespace VelocityWeb.Pages.Modules.AccountsFinance.AccVoucher
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Voucher download failed for {Vouno}", vouno);
-                return BadRequest($"Error processing request: {ex.Message}");
+                _logger.LogError(ex, "Voucher download failed for {Vouno}", vouno);   // Full exception (with inner exceptions) goes to the console / Output window
+
+                // LocalReport hides the real cause in InnerException, so walk the whole chain and show every message
+                var messages = new List<string>();
+                for (var e = ex; e != null; e = e.InnerException) messages.Add(e.Message);
+
+                return BadRequest(string.Join(Environment.NewLine + " -> ", messages));
             }
         }
     }
